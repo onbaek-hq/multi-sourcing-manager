@@ -823,7 +823,7 @@ export function App() {
                   className="w-4 h-4 rounded text-purple-600 border-slate-700 focus:ring-purple-500 bg-[#0b0f19]"
                 />
                 <label htmlFor="approve-checkbox" className="text-xs font-bold text-slate-200 cursor-pointer">
-                  생성과 동시에 즉시 승인 처리 (`is_approved = true`)
+                  생성과 동시에 즉시 승인 처리
                 </label>
               </div>
 

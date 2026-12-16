@@ -92,7 +92,8 @@ export async function fetchMsUsers(): Promise<{ success: boolean; users: MsUser[
       return { success: false, users: [], message: error.message }
     }
 
-    return { success: true, users: data || [] }
+    // v1.0.8부터 수강생 승인은 approved_no_coupang 칸(옛 is_approved는 쿠팡 쓰는 옛 버전용이라 잠가 둠). 화면은 새 칸을 보여 준다.
+    return { success: true, users: (data || []).map((u: any) => ({ ...u, is_approved: !!u.approved_no_coupang })) }
   } catch (e: any) {
     return { success: false, users: [], message: e.message || '오류가 발생했습니다.' }
   }
@@ -214,7 +215,8 @@ export async function createMsUser(
         cohort: (cohort || '').trim(),
         phone: (phone || '').trim(),
         password: hashedPassword,
-        is_approved
+        is_approved: false,
+        approved_no_coupang: is_approved
       }])
 
     if (error) {
